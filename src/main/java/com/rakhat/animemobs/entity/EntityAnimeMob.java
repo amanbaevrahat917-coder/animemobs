@@ -56,6 +56,10 @@ public abstract class EntityAnimeMob extends EntityCreature {
     public abstract String getCharacterName();
     public abstract String getDialogueLine();
 
+    public boolean canLapPillow() { return true; }
+    public String getPatLine() { return "М-м... приятно, спасибо!"; }
+    public String getHugLine() { return "Так тепло..."; }
+
     public int getAffection() { return this.dataManager.get(AFFECTION); }
     public void addAffection(int amount) {
         this.dataManager.set(AFFECTION, Math.max(0, Math.min(100, getAffection() + amount)));
@@ -113,8 +117,17 @@ public abstract class EntityAnimeMob extends EntityCreature {
         }
     }
 
-    public void startLapPillow(EntityPlayer player) {
+    public void hugPlayer(EntityPlayer player) {
         if (getAffection() >= 40) {
+            addAffection(2);
+            this.getNavigator().tryMoveToEntityLiving(player, 1.1D);
+            player.addPotionEffect(new PotionEffect(MobEffects.REGENERATION, 80, 0, true, false));
+            spawnHearts();
+        }
+    }
+
+    public void startLapPillow(EntityPlayer player) {
+        if (canLapPillow() && getAffection() >= 40) {
             setSitting(true);
             player.startRiding(this, true);
         }
