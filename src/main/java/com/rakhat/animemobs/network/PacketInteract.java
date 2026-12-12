@@ -27,6 +27,7 @@ public class PacketInteract implements IMessage {
                     if (message.action == 0) mob.patHead();
                     else if (message.action == 1) mob.startLapPillow(player);
                     else if (message.action == 2) mob.setSitting(false);
+                    else if (message.action == 3) mob.hugPlayer(player);
                 }
             });
             return null;
