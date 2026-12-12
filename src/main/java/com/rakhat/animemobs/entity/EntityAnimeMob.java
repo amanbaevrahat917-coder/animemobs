@@ -54,6 +54,7 @@ public abstract class EntityAnimeMob extends EntityCreature {
 
     public abstract Item getFavoriteItem();
     public abstract String getCharacterName();
+    public abstract String getDialogueLine();
 
     public int getAffection() { return this.dataManager.get(AFFECTION); }
     public void addAffection(int amount) {
